@@ -1,0 +1,8 @@
+ai:
+    platform:
+        generic:
+            huggingface:
+                base_url: 'https://router.huggingface.co'
+                api_key: '%env(HUGGINGFACE_API_KEY)%'
+                http_client: 'huggingface.client'
+                supports_embeddings: false

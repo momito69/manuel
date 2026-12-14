@@ -1,0 +1,140 @@
+{
+    "name": "manuel/api",
+    "description": "Manuel API: answers questions about Symfony from its documentation.",
+    "type": "project",
+    "license": "proprietary",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.6",
+        "ext-ctype": "*",
+        "ext-iconv": "*",
+        "ext-mbstring": "*",
+        "doctrine/doctrine-bundle": "^3.3.4",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
+        "doctrine/orm": "^3.7.6",
+        "nelmio/api-doc-bundle": "^5.14",
+        "nelmio/cors-bundle": "^2.6",
+        "phpdocumentor/reflection-docblock": "^6.0",
+        "phpstan/phpdoc-parser": "^2.4.1",
+        "symfony/ai-agent": "^1.0@beta",
+        "symfony/ai-bundle": "^1.0@beta",
+        "symfony/ai-doctrine-message-store": "^1.0@beta",
+        "symfony/ai-generic-platform": "^1.0@beta",
+        "symfony/ai-ollama-platform": "^1.0@beta",
+        "symfony/ai-platform": "^1.0@beta",
+        "symfony/ai-postgres-store": "^1.0@beta",
+        "symfony/ai-store": "^1.0@beta",
+        "symfony/asset": "8.2.*",
+        "symfony/clock": "8.2.*",
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
+        "symfony/finder": "8.2.*",
+        "symfony/flex": "^2.12",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/http-client": "8.2.*",
+        "symfony/mcp-bundle": "^1.0@beta",
+        "symfony/messenger": "8.2.*",
+        "symfony/monolog-bundle": "^4.1",
+        "symfony/object-mapper": "8.2.*",
+        "symfony/property-access": "8.2.*",
+        "symfony/property-info": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/serializer": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/uid": "8.2.*",
+        "symfony/validator": "8.2.*",
+        "symfony/yaml": "8.2.*",
+        "web-token/jwt-library": "^4.3.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "symfony/flex": true,
+            "symfony/runtime": true,
+            "phpstan/extension-installer": true,
+            "infection/extension-installer": true
+        },
+        "bump-after-update": true,
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "replace": {
+        "symfony/polyfill-ctype": "*",
+        "symfony/polyfill-iconv": "*",
+        "symfony/polyfill-mbstring": "*",
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*",
+        "symfony/polyfill-php85": "*",
+        "symfony/polyfill-php86": "*"
+    },
+    "scripts": {
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd",
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+        },
+        "post-install-cmd": [
+            "@auto-scripts"
+        ],
+        "post-update-cmd": [
+            "@auto-scripts"
+        ],
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "phpstan": "phpstan analyse --memory-limit=-1",
+        "rector": "rector process",
+        "infection": "infection --threads=max --initial-tests-php-options='-d xdebug.mode=coverage'",
+        "lint": [
+            "@composer validate --strict",
+            "@php bin/console lint:container",
+            "@php bin/console lint:yaml config --parse-tags",
+            "@php bin/console lint:yaml .github/workflows",
+            "@cs",
+            "@phpstan",
+            "rector process --dry-run"
+        ]
+    },
+    "conflict": {
+        "symfony/symfony": "*"
+    },
+    "extra": {
+        "symfony": {
+            "allow-contrib": true,
+            "require": "8.2.*",
+            "docker": true
+        }
+    },
+    "require-dev": {
+        "dama/doctrine-test-bundle": "^8.8",
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "infection/infection": "^0.35.12",
+        "osteel/openapi-httpfoundation-testing": "^0.15.0",
+        "phpat/phpat": "^0.12",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.3.5",
+        "phpstan/phpstan-doctrine": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.1.1",
+        "phpstan/phpstan-symfony": "^2.1.1",
+        "phpunit/phpunit": "^13.4.6",
+        "rector/rector": "^2.9.3",
+        "symfony/browser-kit": "8.2.*",
+        "symfony/css-selector": "8.2.*",
+        "symfony/maker-bundle": "^1.68"
+    }
+}

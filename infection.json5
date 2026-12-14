@@ -1,0 +1,30 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": [
+            "src"
+        ]
+    },
+    "logs": {
+        "text": "var/infection/infection.log",
+        "html": "var/infection/infection.html"
+    },
+    "tmpDir": "var/infection/tmp",
+    "ignoreMsiWithNoMutations": true,
+    "minMsi": 100,
+    "mutators": {
+        "@default": true,
+        // max() already skips the null distances, so the filter changes nothing
+        "UnwrapArrayFilter": {
+            "ignore": [
+                "App\\Documentation\\Domain\\Model\\DocumentationSearchEvaluation::farthestFound"
+            ]
+        },
+        // RstLoader always gives a section its source and title, so only the empty title can skip it
+        "LogicalOr": {
+            "ignoreSourceCodeByRegex": [
+                "if \\(null === \\$source \\|\\| null === \\$sectionTitle .*"
+            ]
+        }
+    }
+}

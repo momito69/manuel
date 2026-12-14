@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.json
+security:
+    # Note: Only the *first* matching rule is applied
+    access_control:
+        - { path: '^/api/v\d+/doc(\.json)?$', roles: PUBLIC_ACCESS }
+        - { path: ^/api, roles: ROLE_USER }
+
+# The firewalls must be defined in a single block, and the test env swaps the discovery for a local keyset.
+when@prod: &google
+    security:
+        firewalls:
+            api:
+                pattern: ^/api
+                stateless: true
+                entry_point: App\Chat\Presentation\Http\Security\ProblemAuthenticationEntryPoint
+                access_token:
+                    failure_handler: App\Chat\Presentation\Http\Security\ProblemAuthenticationFailureHandler
+                    token_handler:
+                        oidc:
+                            # Google ID tokens carry "typ: JWT", not the "at+jwt" of RFC 9068 access tokens.
+                            enforce_at_jwt_type: false
+                            algorithms: ['RS256']
+                            audience: '%env(OIDC_AUDIENCE)%'
+                            issuers: ['https://accounts.google.com']
+                            discovery:
+                                base_uri: 'https://accounts.google.com/'
+                                cache:
+                                    id: cache.app
+
+when@dev: *google
+
+when@test:
+    security:
+        firewalls:
+            api:
+                pattern: ^/api
+                stateless: true
+                entry_point: App\Chat\Presentation\Http\Security\ProblemAuthenticationEntryPoint
+                access_token:
+                    failure_handler: App\Chat\Presentation\Http\Security\ProblemAuthenticationFailureHandler
+                    token_handler:
+                        oidc:
+                            enforce_at_jwt_type: false
+                            algorithms: ['ES256']
+                            audience: 'manuel-test'
+                            issuers: ['https://manuel.test']
+                            keyset: '%env(OIDC_KEYSET)%'

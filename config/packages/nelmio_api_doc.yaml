@@ -1,0 +1,84 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Manuel API
+            description: Answers questions about Symfony from its official documentation.
+            version: '1'
+        components:
+            securitySchemes:
+                google:
+                    type: http
+                    scheme: bearer
+                    bearerFormat: JWT
+                    description: A Google ID token, such as the one printed by `gcloud auth print-identity-token`.
+            schemas:
+                Problem:
+                    type: object
+                    required: [type, title, status, detail]
+                    properties:
+                        type: { type: string }
+                        title: { type: string }
+                        status: { type: integer }
+                        detail: { type: string }
+                ValidationProblem:
+                    allOf:
+                        - $ref: '#/components/schemas/Problem'
+                        - type: object
+                          required: [violations]
+                          properties:
+                              violations:
+                                  type: array
+                                  items:
+                                      type: object
+                                      required: [propertyPath, title, template, parameters]
+                                      properties:
+                                          propertyPath: { type: string }
+                                          title: { type: string }
+                                          template: { type: string }
+                                          parameters:
+                                              type: object
+                                              additionalProperties:
+                                                  oneOf: [{ type: string }, { type: number }, { type: boolean }]
+                                          type: { type: string }
+            responses:
+                Unauthorized:
+                    description: The bearer token is missing or invalid.
+                    content:
+                        application/problem+json:
+                            schema: { $ref: '#/components/schemas/Problem' }
+                NotFound:
+                    description: The chat does not exist or belongs to another user.
+                    content:
+                        application/problem+json:
+                            schema: { $ref: '#/components/schemas/Problem' }
+                Conflict:
+                    description: Another message was added to the chat meanwhile.
+                    content:
+                        application/problem+json:
+                            schema: { $ref: '#/components/schemas/Problem' }
+                InvalidQuery:
+                    description: The query string is invalid.
+                    content:
+                        application/problem+json:
+                            schema: { $ref: '#/components/schemas/ValidationProblem' }
+                MalformedBody:
+                    description: The request body is not valid JSON.
+                    content:
+                        application/problem+json:
+                            schema: { $ref: '#/components/schemas/Problem' }
+                ValidationFailed:
+                    description: The request body is invalid.
+                    content:
+                        application/problem+json:
+                            schema: { $ref: '#/components/schemas/ValidationProblem' }
+                AssistantUnavailable:
+                    description: The language model is rate limited, try again later.
+                    content:
+                        application/problem+json:
+                            schema: { $ref: '#/components/schemas/Problem' }
+        security:
+            - google: []
+    areas:
+        default:
+            path_patterns:
+                - ^/api/v1(?!/doc(\.json)?$)

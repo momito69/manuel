@@ -1,0 +1,9 @@
+nelmio_cors:
+    # Under the path, not under defaults: paths that match no entry fall back to defaults.
+    paths:
+        '^/api/':
+            origin_regex: true
+            allow_origin: ['%env(CORS_ALLOW_ORIGIN)%']
+            allow_methods: ['GET', 'POST', 'PUT', 'DELETE']
+            allow_headers: ['Content-Type', 'Authorization']
+            max_age: 3600

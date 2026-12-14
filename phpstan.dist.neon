@@ -1,0 +1,17 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+    phpat:
+        ignore_built_in_classes: true
+        show_rule_names: true
+
+services:
+    - { class: App\Tests\Architecture\EntityTest, tags: [phpat.test] }
+    - { class: App\Tests\Architecture\LayerTest, tags: [phpat.test] }
+    - { class: App\Tests\Architecture\MessageTest, tags: [phpat.test] }
+    - { class: App\Tests\Architecture\ModuleTest, tags: [phpat.test] }
+    - { class: App\Tests\Architecture\PortTest, tags: [phpat.test] }

@@ -1,0 +1,5 @@
+- question: How to declare a route?
+  pages: [routing.rst]
+- question: How to redirect?
+  pages: [controller.rst, routing.rst]
+- question: How to bake a cake?

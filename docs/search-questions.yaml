@@ -1,0 +1,56 @@
+# Reference questions for app:documentation:evaluate, against the latest indexed version.
+# pages lists the paths, relative to the symfony-docs root, of the pages that answer
+# the question; a question without pages is not covered by the documentation.
+
+- question: How to validate the JSON body of a request and map it to an object in a controller?
+  pages: [controller.rst]
+- question: How to send a Messenger message to an asynchronous transport with an attribute?
+  pages: [messenger.rst]
+- question: How to declare the arguments and options of a console command with attributes?
+  pages: [console/input.rst]
+- question: How to copy a DTO to an entity without writing the mapping by hand?
+  pages: [object_mapper.rst]
+- question: How to write a custom voter to check permissions?
+  pages: [security/voters.rst]
+- question: How to create and handle a form in a controller?
+  pages: [forms.rst]
+- question: MapRequestPayload validation failed status code 422
+  pages: [controller.rst]
+- question: How to limit the number of requests a client can send to an API?
+  pages: [rate_limiter.rst]
+- question: How to run a task every day at midnight?
+  pages: [scheduler.rst]
+- question: How to prevent a console command from running twice at the same time?
+  pages: [console.rst, lock.rst]
+- question: How to store an API key securely for production?
+  pages: [configuration/secrets.rst]
+- question: How to send an email with a file attached?
+  pages: [mailer.rst]
+- question: How to retry failed HTTP requests to a third-party API?
+  pages: [http_client.rst]
+- question: How to upload a file and store it on the server?
+  pages: [controller/upload_file.rst, controller.rst]
+- question: How to create a custom validation constraint?
+  pages: [validation/custom_constraint.rst]
+- question: How to generate a UUID version 7?
+  pages: [components/uid.rst]
+- question: How to hash and check user passwords?
+  pages: [security/passwords.rst]
+- question: How to build a form split into several steps?
+  pages: [form/form_flow.rst]
+- question: How to decorate an existing service?
+  pages: [service_container/decoration.rst]
+- question: How to clean untrusted HTML before displaying it?
+  pages: [html_sanitizer.rst]
+- question: How to cache the result of an expensive computation?
+  pages: [cache.rst]
+- question: How to run an external program and read its output?
+  pages: [components/process.rst]
+- question: Which service is injected when several services implement the same interface?
+  pages: [service_container/autowiring.rst]
+
+- question: How to configure an agent with Symfony AI?
+- question: How to configure the name of an MCP server?
+- question: How to deploy a Laravel application with Forge?
+- question: How to write a React component with hooks?
+- question: What is the capital of France?

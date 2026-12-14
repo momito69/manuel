@@ -1,0 +1,16 @@
+parameters:
+    # Measured by app:documentation:evaluate for this metric and the nomic-embed-text vectorizer: measure again when either changes.
+    app.documentation.max_distance: 0.35
+    # Farthest a chunk may be from the closest one; 0.03 starts to drop expected pages on docs/search-questions.yaml.
+    app.documentation.margin: 0.05
+
+ai:
+    store:
+        postgres:
+            documentation:
+                dbal_connection: 'doctrine.dbal.default_connection'
+                table_name: '%app.documentation.table%'
+                metric: cosine
+                dimensions: 768
+                # Only read by the store's setup(), which never runs: the migrations own the table, without this index since #159
+                index_method: hnsw
