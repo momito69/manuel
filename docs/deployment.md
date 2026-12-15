@@ -33,7 +33,8 @@ of Manuel runs and how it gets there. Update it when a decision changes.
   `DEFAULT_URI=https://api.manuel.momito.app`, `POSTGRES_PASSWORD`,
   `CADDY_MERCURE_JWT_SECRET`, `SYMFONY_DECRYPTION_SECRET` (see
   [Application secrets](#application-secrets)),
-  `CORS_ALLOW_ORIGIN=^https://manuel\.momito\.app$` and `HUGGINGFACE_BILL_TO`.
+  `CORS_ALLOW_ORIGIN=^https://manuel\.momito\.app$`, `HUGGINGFACE_BILL_TO` and
+  `OIDC_AUDIENCE`.
 - The `php` service image in `compose.prod.yaml` must point to
   `ghcr.io/momito69/manuel-api` (to be done with the first release).
 - Postgres runs as the `database` service on the same VPS with a named volume.
@@ -52,8 +53,9 @@ of Manuel runs and how it gets there. Update it when a decision changes.
 - Users sign in with Google on the client, which sends the Google ID token as
   `Authorization: Bearer <token>`. The API checks it against Google's keys,
   found through OpenID Connect discovery and cached, and keeps only its `sub`
-  as the owner of a chat. `OIDC_AUDIENCE` in `.env` is the OAuth
-  client id of the Google web client: it is public, not a secret.
+  as the owner of a chat. `OIDC_AUDIENCE` in the VPS `.env` is the OAuth
+  client id of the Google web client, public, not a secret; `compose.prod.yaml`
+  passes it to the `php` service and refuses to start without it.
 
 ### Application secrets
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/momito69/manuel-api/compare/v0.1.1...v0.1.2) (2026-12-15)
+
+
+### Miscellaneous Chores
+
+* release 0.1.2 ([1105261](https://github.com/momito69/manuel-api/commit/1105261b3bcf96efcd4249f872a2bdec5d190929))
+
 ## [0.1.1](https://github.com/momito69/manuel-api/compare/v0.1.0...v0.1.1) (2026-12-15)
 
 

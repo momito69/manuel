@@ -73,9 +73,8 @@ browse them on `https://localhost/api/v1/doc`, or generate client types from
 
 Every other route under `/api` requires a Google ID token, as in production.
 Any client can call the API, but it accepts only the ID tokens that Google
-issued to the OAuth client whose id is `OIDC_AUDIENCE`. In `.env`, that is the
-web client of Manuel (public, not a secret); to call the API yourself, use your
-own:
+issued to the OAuth client whose id is `OIDC_AUDIENCE`, empty in `.env`. Use
+your own client:
 
 1. In the Google Cloud console, create an OAuth client ID of type "Web
    application", and put its id in `.env.local`:
