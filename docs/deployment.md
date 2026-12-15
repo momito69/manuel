@@ -8,7 +8,7 @@ of Manuel runs and how it gets there. Update it when a decision changes.
 | Component | Address | Hosted on | Deployed by |
 |---|---|---|---|
 | Portfolio (landing page for all apps, deferred) | `momito.app` | Cloudflare Pages | to decide with the portfolio |
-| Manuel client, web build (Expo, [momito69/manuel-app](https://github.com/momito69/manuel-app)) | `manuel.momito.app` | Cloudflare Pages | GitHub Actions → Cloudflare Pages |
+| Manuel client, web build (Expo, `momito69/manuel-app`) | `manuel.momito.app` | Cloudflare Pages | GitHub Actions → Cloudflare Pages |
 | Manuel client, Android and iOS (same Expo code) | — | Google Play, App Store | EAS Build |
 | Manuel API (this repository) | `api.manuel.momito.app` | OVH VPS | GitHub Actions → GHCR → SSH |
 
@@ -126,6 +126,35 @@ uses the default `GITHUB_TOKEN`, so the repository must allow GitHub Actions to
 create pull requests, and nothing it pushes or creates starts another workflow:
 CI does not run on the release pull request, and the tag triggers nothing.
 
+### Public mirror
+
+Each release is also published to the public repository
+[momito69/manuel](https://github.com/momito69/manuel), so the article's readers can
+check out the code of each delivered step without the private history. When
+release-please has created a release, the `public-mirror` job of `release.yml` calls
+`.github/workflows/public-mirror.yml`, which runs
+`.github/scripts/publish-public-mirror.sh` with the new tag:
+
+1. It exports the tag with `git archive --worktree-attributes`, from a checkout of
+   `main`: the exclusions of the current `.gitattributes` apply to every tag, older ones
+   included.
+2. It stops if the archive holds `.github`, `.githooks`, `docs/agents` or
+   `config/secrets`, or matches the leak search the script carries.
+3. It adds one commit `Release <tag>` on top of the mirror's `main`, authored by the
+   noreply identity of `momito69`, tags it with the same name, and pushes both.
+
+A tag the mirror already has is skipped, and a tag older than the mirror's newest one is
+refused. The mirror refuses force pushes, so nothing is ever rewritten there. To publish
+or replay a tag by hand, run the workflow from the Actions tab, or:
+
+```sh
+gh workflow run public-mirror.yml -f tag=v0.1.0
+```
+
+The workflow pushes over SSH with the mirror's deploy key, whose private half is the
+Actions secret `PUBLIC_MIRROR_DEPLOY_KEY`. `.github/scripts/test-publish-public-mirror.sh`
+tests the script against throwaway repositories; the CI lint job runs it.
+
 ### Deploy flow (to implement with the first release)
 
 Runs once release-please has created a release. Its `v*` tag, pushed with
@@ -156,7 +185,7 @@ The GHCR package is private by default: either make it public or run a one-off
 
 ## Client: one Expo code base for web, Android and iOS
 
-- Separate Git repository, [momito69/manuel-app](https://github.com/momito69/manuel-app). React Native with Expo (TypeScript, Expo Router)
+- Separate Git repository, `momito69/manuel-app`. React Native with Expo (TypeScript, Expo Router)
   was chosen because Manuel is an application (ask, by text or voice, and read
   or listen to the answer), used mostly on a phone, not a content site. Expo
   covers iOS, Android and the browser from the same code, with a real DOM on

@@ -226,10 +226,11 @@ is the matching verb: `DocumentationChunkerInterface::chunk()`,
 Symfony/Doctrine/PHPUnit extensions) and Rector (the PHP, Symfony, Doctrine and
 PHPUnit upgrade sets of the installed versions, in `rector.php`) are dev
 dependencies. `composer lint` validates `composer.json`, lints the container and
-the YAML of `config/` and `.github/workflows/`, then runs all three in check
-mode; `composer cs:fix` applies the style fixes and `composer rector` the
-upgrades. The same lint runs
-in CI and in the versioned pre-commit hook; enable the hook once per clone with
+the YAML of `config/`, then runs all three in check mode; `composer cs:fix`
+applies the style fixes and `composer rector` the upgrades.
+`composer lint:workflows` lints the YAML of `.github/workflows/`, kept apart
+because the public mirror ships no `.github/`. Both run in CI and in the
+versioned pre-commit hook; enable the hook once per clone with
 `git config core.hooksPath .githooks`.
 
 Everything committed to the repository is written in English: code, comments,

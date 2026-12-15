@@ -1,0 +1,8 @@
+# Paths that only serve the private repository: git archive leaves them out of the public mirror.
+/.github export-ignore
+/.githooks export-ignore
+/docs/agents export-ignore
+/config/secrets export-ignore
+/release-please-config.json export-ignore
+/.release-please-manifest.json export-ignore
+/.git-blame-ignore-revs export-ignore

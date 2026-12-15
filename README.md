@@ -7,9 +7,9 @@ runs in production is described in [docs/deployment.md](docs/deployment.md).
 
 ## Local setup
 
-Requirements: Docker with Compose, and the Manuel client
-([manuel-app](https://github.com/momito69/manuel-app)) to sign in and call the
-API.
+Requirements: Docker with Compose. Calling the API also takes a Google ID token
+(see [Calling the API](#calling-the-api)); searching from an MCP client does
+not.
 
 1. Start the stack (PHP, Postgres, Ollama). Ollama pulls the embedding model on
    its first start, the stack is ready once it is healthy:
@@ -25,13 +25,15 @@ API.
    POSTGRES_PORT=5433 docker compose up -d --wait
    ```
 
-2. Give the language model its key. The Hugging Face key is a secret of the
-   dev vault: copy `config/secrets/dev/dev.decrypt.private.php` from a
-   teammate, or put your own key in `.env.local`:
+2. Give the language model its key: put your own Hugging Face key in
+   `.env.local`:
 
    ```sh
    HUGGINGFACE_API_KEY=hf_...
    ```
+
+   In the private repository, the dev vault already holds one: copy
+   `config/secrets/dev/dev.decrypt.private.php` from a teammate instead.
 
 3. Create the dev and test databases and their schema. The PHP container
    already migrates the dev database when it starts; run the migrations again
@@ -54,8 +56,9 @@ API.
    version the user names, or else the latest version indexed; for a version
    that is not indexed, it answers from its own knowledge and says so.
 
-5. Enable the versioned pre-commit hook (lint and static analysis), and make
-   `git blame` skip the mechanical commits listed in `.git-blame-ignore-revs`:
+5. In the private repository, enable the versioned pre-commit hook (lint and
+   static analysis), and make `git blame` skip the mechanical commits listed in
+   `.git-blame-ignore-revs`:
 
    ```sh
    git config core.hooksPath .githooks
@@ -68,19 +71,33 @@ The routes, request bodies, responses and errors are described with OpenAPI:
 browse them on `https://localhost/api/v1/doc`, or generate client types from
 `https://localhost/api/v1/doc.json`. Both are public.
 
-Every other route under `/api` requires a Google ID token, as in production. The
-API accepts only the tokens issued to the Google web client of Manuel, whose id
-is `OIDC_AUDIENCE` in `.env` (public, not a secret). Take one from the client:
+Every other route under `/api` requires a Google ID token, as in production.
+Any client can call the API, but it accepts only the ID tokens that Google
+issued to the OAuth client whose id is `OIDC_AUDIENCE`. In `.env`, that is the
+web client of Manuel (public, not a secret); to call the API yourself, use your
+own:
 
-1. Start manuel-app on `http://localhost:8081` (`npx expo start --web`) and
-   sign in with Google. While the OAuth consent screen is in testing, only the
-   Google accounts listed as its test users can sign in.
+1. In the Google Cloud console, create an OAuth client ID of type "Web
+   application", and put its id in `.env.local`:
 
-2. Copy the token from the browser console, valid for one hour:
-
-   ```js
-   JSON.parse(localStorage.getItem('manuel.session')).token
+   ```sh
+   OIDC_AUDIENCE=<client id>.apps.googleusercontent.com
    ```
+
+   The FrankenPHP workers keep the environment they started with: restart them
+   after changing `OIDC_AUDIENCE`:
+
+   ```sh
+   docker compose exec php curl -s -X POST http://localhost:2019/frankenphp/workers/restart
+   ```
+
+2. Take an ID token for that client, valid for one hour, with any OAuth tool.
+   With the [OAuth 2.0 Playground](https://developers.google.com/oauthplayground):
+   add `https://developers.google.com/oauthplayground` to the redirect URIs of
+   your client, tick "Use your own OAuth credentials" in the settings, authorize
+   the `openid` and `email` scopes, exchange the code, and copy the `id_token`.
+   While the OAuth consent screen is in testing, only the Google accounts listed
+   as its test users can sign in.
 
 3. Send it as a bearer token, from Postman (Authorization, Bearer Token) or
    curl:
@@ -92,13 +109,6 @@ is `OIDC_AUDIENCE` in `.env` (public, not a secret). Take one from the client:
 
    The client chooses the id of the chat, a UUID version 7 (`uuidgen -7` needs
    util-linux 2.41 or later).
-
-The FrankenPHP workers keep the environment they started with: restart them
-after changing `OIDC_AUDIENCE` in `.env` or `.env.local`:
-
-```sh
-docker compose exec php curl -s -X POST http://localhost:2019/frankenphp/workers/restart
-```
 
 The API is served on `https://localhost` with a self-signed certificate: turn
 off the certificate verification of your client, or trust Caddy's authority.

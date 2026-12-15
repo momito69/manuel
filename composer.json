@@ -104,11 +104,11 @@
             "@composer validate --strict",
             "@php bin/console lint:container",
             "@php bin/console lint:yaml config --parse-tags",
-            "@php bin/console lint:yaml .github/workflows",
             "@cs",
             "@phpstan",
             "rector process --dry-run"
-        ]
+        ],
+        "lint:workflows": "@php bin/console lint:yaml .github/workflows"
     },
     "conflict": {
         "symfony/symfony": "*"

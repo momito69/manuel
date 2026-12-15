@@ -8,7 +8,7 @@ Send each one to a new chat, with a Google ID token as described in the
 README:
 
 ```bash
-TOKEN='<token copied from manuel-app, see the README>'
+TOKEN='<Google ID token, see the README>'
 ID=$(uuidgen -7)
 curl -sk -X POST https://localhost/api/v1/chats \
     -H "Authorization: Bearer $TOKEN" \
