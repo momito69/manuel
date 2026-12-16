@@ -1,7 +1,7 @@
 nelmio_api_doc:
     documentation:
         info:
-            title: Manuel API
+            title: Manuel
             description: Answers questions about Symfony from its official documentation.
             version: '1'
         components:

@@ -1,6 +1,6 @@
 {
     "name": "manuel/api",
-    "description": "Manuel API: answers questions about Symfony from its documentation.",
+    "description": "Manuel: answers questions about Symfony from its documentation.",
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",

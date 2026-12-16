@@ -36,7 +36,7 @@ of Manuel runs and how it gets there. Update it when a decision changes.
   `CORS_ALLOW_ORIGIN=^https://manuel\.momito\.app$`, `HUGGINGFACE_BILL_TO` and
   `OIDC_AUDIENCE`.
 - The `php` service image in `compose.prod.yaml` must point to
-  `ghcr.io/momito69/manuel-api` (to be done with the first release).
+  `ghcr.io/momito69/manuel` (to be done with the first release).
 - Postgres runs as the `database` service on the same VPS with a named volume.
   The OVH snapshot is not a consistent database backup: a scheduled `pg_dump`
   copied off the machine is still required.

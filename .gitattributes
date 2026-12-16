@@ -6,3 +6,4 @@
 /release-please-config.json export-ignore
 /.release-please-manifest.json export-ignore
 /.git-blame-ignore-revs export-ignore
+/CHANGELOG.md export-ignore

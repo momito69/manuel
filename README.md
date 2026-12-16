@@ -1,4 +1,4 @@
-# Manuel API
+# Manuel
 
 Manuel answers questions about Symfony from its official documentation. This
 repository holds its API, a Symfony application run with
@@ -135,7 +135,7 @@ Manuel's side.
 The command to give the client is:
 
 ```sh
-docker compose --project-directory /path/to/manuel-api exec -T php bin/console mcp:server
+docker compose --project-directory /path/to/manuel exec -T php bin/console mcp:server
 ```
 
 `-T` matters: without it, Docker allocates a terminal that corrupts the
@@ -144,7 +144,7 @@ messages exchanged on stdio.
 - Claude Code, for every project:
 
   ```sh
-  claude mcp add --scope user manuel -- docker compose --project-directory /path/to/manuel-api exec -T php bin/console mcp:server
+  claude mcp add --scope user manuel -- docker compose --project-directory /path/to/manuel exec -T php bin/console mcp:server
   ```
 
 - Claude Desktop: Settings, Developer, Edit Config, then add the server to
@@ -156,7 +156,7 @@ messages exchanged on stdio.
       "mcpServers": {
           "manuel": {
               "command": "/usr/bin/docker",
-              "args": ["compose", "--project-directory", "/path/to/manuel-api", "exec", "-T", "php", "bin/console", "mcp:server"]
+              "args": ["compose", "--project-directory", "/path/to/manuel", "exec", "-T", "php", "bin/console", "mcp:server"]
           }
       }
   }
